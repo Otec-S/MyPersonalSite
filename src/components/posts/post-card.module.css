@@ -1,0 +1,96 @@
+.card {
+  display: flex;
+  flex-direction: row;
+  position: relative;
+}
+
+.activeCard {
+  position: absolute;
+  left: -1rem;
+  right: -1rem;
+  top: -0.625rem;
+  bottom: -0.625rem;
+  border-radius: 0.25rem;
+  z-index: -1;
+  transition:
+    background-color 0.3s ease,
+    opacity 0.3s ease;
+}
+
+.card:hover .activeCard {
+  background-color: var(--color-surface-card-hover);
+  opacity: var(--card-hover-opacity);
+
+  @media (max-width: 767px) {
+    background-color: inherit;
+    opacity: 1;
+  }
+}
+
+.header {
+  width: 30%;
+  color: var(--color-font-secondary);
+  margin-top: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+  padding-right: 1rem;
+}
+
+.body {
+  width: 70%;
+}
+
+.arrowLink svg {
+  width: 1rem;
+  height: 1rem;
+  margin-left: 0.25rem;
+  vertical-align: middle;
+  transition: transform 0.3s ease;
+}
+
+.title {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.375;
+  margin-top: 0.25rem;
+}
+
+.titleLink {
+  color: var(--color-font-primary);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.card:hover .titleLink {
+  color: var(--color-link-hover);
+}
+
+.card:hover .arrowLink svg {
+  transform: translate(5px, -5px);
+}
+
+.excerpt {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--color-font-secondary);
+}
+
+.readLink {
+  display: inline-block;
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-link);
+  text-decoration: none;
+  transition: color 0.3s ease;
+
+  &:hover {
+    cursor: pointer;
+    color: var(--color-link-hover);
+  }
+}

@@ -38,3 +38,7 @@ export const switchLanguagePath = (pathname: string, base: string, lng: string):
   const rest = isLanguage(segments[0]) ? segments.slice(1) : segments;
   return `${base}${[lng, ...rest].join("/")}/`;
 };
+
+// siteUrl already ends with the base path, so drop the base from the path.
+export const toAbsoluteUrl = (path: string, base: string, siteUrl: string): string =>
+  new URL(path.startsWith(base) ? path.slice(base.length) : path.replace(/^\//, ""), siteUrl).href;

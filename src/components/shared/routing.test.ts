@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildPath, parseRoute, switchLanguagePath } from "./routing";
+import { buildPath, parseRoute, switchLanguagePath, toAbsoluteUrl } from "./routing";
 
 describe.each(["/", "/MyPersonalSite/"])("with base %s", (base) => {
   it("parses the home page with and without a language", () => {
@@ -34,5 +34,16 @@ describe.each(["/", "/MyPersonalSite/"])("with base %s", (base) => {
     );
     expect(switchLanguagePath(`${base}en/`, base, "ru")).toBe(`${base}ru/`);
     expect(switchLanguagePath(`${base}`, base, "ru")).toBe(`${base}ru/`);
+  });
+});
+
+describe("toAbsoluteUrl", () => {
+  it("joins a base-rooted path with a site URL that already includes the base", () => {
+    expect(
+      toAbsoluteUrl("/MyPersonalSite/en/posts/x/", "/MyPersonalSite/", "https://otec-s.github.io/MyPersonalSite/")
+    ).toBe("https://otec-s.github.io/MyPersonalSite/en/posts/x/");
+    expect(toAbsoluteUrl("/ru/", "/", "https://sergeygrigorash.com/")).toBe(
+      "https://sergeygrigorash.com/ru/"
+    );
   });
 });
