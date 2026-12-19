@@ -4,6 +4,7 @@ interface SectionVisibility {
   about: boolean;
   experience: boolean;
   "private-projects": boolean;
+  posts: boolean;
   certificates: boolean;
 }
 
@@ -11,6 +12,7 @@ const SECTION_IDS: (keyof SectionVisibility)[] = [
   "about",
   "experience",
   "private-projects",
+  "posts",
   "certificates",
 ];
 
@@ -18,6 +20,7 @@ const INITIAL_VISIBILITY: SectionVisibility = {
   about: false,
   experience: false,
   "private-projects": false,
+  posts: false,
   certificates: false,
 };
 

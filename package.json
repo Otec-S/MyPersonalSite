@@ -9,7 +9,11 @@
     "build:dist2": "tsc -b && VITE_BUILD_TARGET=root VITE_SITE_URL=https://sergeygrigorash.com vite build && node scripts/prerender.mjs --outDir dist2 --base / --siteUrl https://sergeygrigorash.com/",
     "lint": "eslint .",
     "preview": "vite preview",
-    "preview:dist2": "vite preview --outDir dist2"
+    "preview:dist2": "vite preview --outDir dist2",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:build": "vitest run --config vitest.build.config.ts",
+    "new-post": "node scripts/new-post.mjs"
   },
   "dependencies": {
     "@fontsource/jetbrains-mono": "^5.3.0",
@@ -30,6 +34,10 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.11.1",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
     "@types/node": "^22.7.6",
     "@types/react": "^18.3.10",
     "@types/react-dom": "^18.3.0",
@@ -39,10 +47,12 @@
     "eslint-plugin-react-hooks": "^5.1.0-rc.0",
     "eslint-plugin-react-refresh": "^0.4.12",
     "globals": "^15.9.0",
+    "jsdom": "^31.3.0",
     "prettier": "3.3.3",
     "puppeteer": "^25.10.0",
     "typescript": "^5.5.3",
     "typescript-eslint": "^8.73.0",
-    "vite": "^8.1.5"
+    "vite": "^8.1.5",
+    "vitest": "^5.1.2"
   }
 }

@@ -6,13 +6,18 @@ import SocialMedia from "@components/social-media/social-media";
 import ThemeToggle from "@components/theme-toggle/theme-toggle";
 
 import { useTranslation } from "react-i18next";
+import { buildPath } from "@components/shared/routing";
 
 const lngs = {
   en: { nativeName: "ENG" },
   ru: { nativeName: "RUS" },
 };
 
-const Header: FC = () => {
+interface Props {
+  isHome?: boolean;
+}
+
+const Header: FC<Props> = ({ isHome = true }) => {
   const { t, i18n } = useTranslation();
   const [link, setLink] = useState<string>("#about");
 
@@ -32,6 +37,12 @@ const Header: FC = () => {
       window.removeEventListener("resize", handleResize);
     };
   }, []);
+
+  // Other pages have their own h1, so the name is a plain block there.
+  const TitleTag = isHome ? "h1" : "p";
+  const homePath = buildPath(import.meta.env.BASE_URL, i18n.resolvedLanguage ?? "en", {
+    page: "home",
+  });
 
   return (
     <header className={styles.header}>
@@ -59,17 +70,17 @@ const Header: FC = () => {
           </div>
           <ThemeToggle />
         </div>
-        <h1 className={styles.headerTitle}>
-          <a href={link} className={styles.headerTitleLink}>
+        <TitleTag className={styles.headerTitle}>
+          <a href={isHome ? link : homePath} className={styles.headerTitleLink}>
             {t("header.my-name")}
           </a>
-        </h1>
+        </TitleTag>
         <h2 className={styles.headerSubTitle}>
           AI Driven Fullstack Engineer — React · TypeScript · Node.js
         </h2>
         <p className={styles.text}>{t("header.slogan")}</p>
         <p className={styles.location}>{t("header.location")}</p>
-        <Navigation />
+        <Navigation isHome={isHome} />
       </div>
       <SocialMedia />
     </header>

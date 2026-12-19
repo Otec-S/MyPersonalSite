@@ -2,6 +2,7 @@ import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 import LanguageDetector from "i18next-browser-languagedetector";
 import Backend from "i18next-http-backend";
+import { switchLanguagePath } from "../../components/shared/routing";
 
 const SUPPORTED_LNGS = ["en", "ru"];
 const baseUrl = import.meta.env.BASE_URL;
@@ -40,7 +41,9 @@ i18n.on("languageChanged", (lng) => {
 
   if (!SUPPORTED_LNGS.includes(lng)) return;
 
-  const targetPath = `${baseUrl}${lng}/${window.location.hash}`;
+  // Keep the rest of the path (e.g. a post page) and swap only the locale.
+  const targetPath =
+    switchLanguagePath(window.location.pathname, baseUrl, lng) + window.location.hash;
   const currentPath = window.location.pathname + window.location.hash;
   if (currentPath !== targetPath) {
     if (isInitialSync) {
