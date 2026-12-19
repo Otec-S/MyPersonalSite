@@ -1,3 +1,4 @@
+/// <reference types="vitest/config" />
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
@@ -65,6 +66,10 @@ export default defineConfig({
     staticMetaPlugin(),
   ],
   base,
+  define: {
+    // Absolute site URL for per-page canonical/og tags rendered at runtime.
+    "import.meta.env.VITE_SITE_URL": JSON.stringify(siteUrl),
+  },
   build: {
     outDir: isRootBuild ? "dist2" : "dist",
   },
@@ -75,5 +80,11 @@ export default defineConfig({
       "@components": path.resolve(__dirname, "src/components"),
       "@shared": path.resolve(__dirname, "src/shared"),
     },
+  },
+  test: {
+    environment: "jsdom",
+    setupFiles: ["./src/test/setup.ts"],
+    include: ["src/**/*.test.{ts,tsx}", "scripts/**/*.test.{ts,mjs}"],
+    css: { modules: { classNameStrategy: "non-scoped" } },
   },
 });
