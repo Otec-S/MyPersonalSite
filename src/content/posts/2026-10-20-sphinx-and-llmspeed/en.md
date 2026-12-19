@@ -1,5 +1,5 @@
 ---
-title: Sphinx and llmspeed — two handy AI tools
+title: Do you actually understand what you just wrote? 😊
 date: 2026-10-20
 linkedinUrl: https://www.linkedin.com/feed/update/urn:li:activity:7518171183767515136/
 ---

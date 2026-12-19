@@ -22,7 +22,7 @@ describe("App routing", () => {
 
   it("renders the home page with the posts section", () => {
     renderAt(`${BASE}en/`);
-    expect(screen.getByRole("region", { name: "Posts" })).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "LinkedIn posts" })).toBeInTheDocument();
   });
 
   it("renders a post page by its URL", () => {
@@ -30,10 +30,10 @@ describe("App routing", () => {
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: "Why an agentic factory when a model can write an app in one prompt",
+        name: "Who needs your agentic factory when a good model can write an app from a single prompt?",
       })
     ).toBeInTheDocument();
-    expect(screen.queryByRole("region", { name: "Posts" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("region", { name: "LinkedIn posts" })).not.toBeInTheDocument();
   });
 
   it("renders not found for unknown pages", () => {

@@ -1,5 +1,5 @@
 ---
-title: Курс Hugging Face по агентным фреймворкам
+title: Вероятно, отличный способ быстро разобраться в теме!
 date: 2026-10-07
 linkedinUrl: https://www.linkedin.com/feed/update/urn:li:activity:7513448841313050624/
 original: true

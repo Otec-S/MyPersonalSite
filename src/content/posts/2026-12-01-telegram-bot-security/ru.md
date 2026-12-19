@@ -1,5 +1,5 @@
 ---
-title: Как Opus 5.5 нашёл дыру в моём Telegram-боте на VPS
+title: Мой Telegram-бот на VPS был в минутах от потери аккаунта.
 date: 2026-12-01
 linkedinUrl: https://www.linkedin.com/feed/update/urn:li:activity:7533419042565660672/
 original: true

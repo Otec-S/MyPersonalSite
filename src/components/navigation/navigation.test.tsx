@@ -22,12 +22,12 @@ describe("Navigation", () => {
     renderNav(true);
     const hrefs = screen.getAllByRole("link").map((link) => link.getAttribute("href"));
     expect(hrefs.indexOf("#posts")).toBe(hrefs.indexOf("#private-projects") + 1);
-    expect(screen.getByRole("link", { name: "POSTS" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "LINKEDIN POSTS" })).toBeInTheDocument();
   });
 
   it("links to home page sections when shown on another page", () => {
     renderNav(false);
-    expect(screen.getByRole("link", { name: "POSTS" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "LINKEDIN POSTS" })).toHaveAttribute(
       "href",
       `${BASE}en/#posts`
     );

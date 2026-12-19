@@ -97,6 +97,19 @@ export const linkify = (line: string): Segment[] => {
   return segments;
 };
 
+// LinkedIn posts have no separate title: the title is the first sentence,
+// so it's shown once as the heading and dropped from the start of the text.
+export const stripLeadingTitle = (body: string, title: string): string =>
+  body.startsWith(title) ? body.slice(title.length).trimStart() : body;
+
+// For a card: the text after the title, even when a short greeting like
+// "Всем привет!" comes before it.
+export const textAfterTitle = (body: string, title: string): string => {
+  const index = body.indexOf(title);
+  if (index === -1 || index > 200) return body;
+  return body.slice(index + title.length).trim();
+};
+
 export const makeExcerpt = (body: string, maxLength = 200): string => {
   const text = body.replace(/\s+/g, " ").trim();
   if (text.length <= maxLength) return text;

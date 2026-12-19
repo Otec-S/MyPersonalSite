@@ -14,11 +14,16 @@ const LANGS = ["en", "ru"] as const;
 const read = (...parts: string[]) => readFileSync(path.join(outDir, ...parts), "utf-8");
 const titleOf = (slug: string, lang: string) =>
   /^title:\s*(.+)$/m.exec(readFileSync(path.join(contentDir, slug, `${lang}.md`), "utf-8"))![1];
-const firstLineOf = (slug: string, lang: string) =>
+// The first line can double as the title, so check the end of the text.
+const lastLineOf = (slug: string, lang: string) =>
   readFileSync(path.join(contentDir, slug, `${lang}.md`), "utf-8")
     .split(/^---$/m)[2]
     .trim()
-    .split("\n")[0];
+    .split("\n")
+    .at(-1)!
+    // Links are wrapped in <a>, so compare only the plain text part.
+    .replace(/https?:\/\/\S+/g, "")
+    .trim();
 const escapeHtml = (text: string) =>
   text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const attr = (html: string, pattern: RegExp) => pattern.exec(html)?.[1];
@@ -31,7 +36,7 @@ describe.each(posts)("post $slug", ({ slug }) => {
     const html = read(file);
     const url = `${siteUrl}${lang}/posts/${slug}/`;
     expect(html).toContain(escapeHtml(titleOf(slug, lang)));
-    expect(html).toContain(escapeHtml(firstLineOf(slug, lang)));
+    expect(html).toContain(escapeHtml(lastLineOf(slug, lang)));
     expect(attr(html, /<link rel="canonical" href="([^"]+)"/)).toBe(url);
     expect(attr(html, /<meta property="og:url" content="([^"]+)"/)).toBe(url);
     expect(attr(html, /<meta property="og:type" content="([^"]+)"/)).toBe("article");

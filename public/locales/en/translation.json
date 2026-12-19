@@ -8,7 +8,7 @@
     "about": "About",
     "experience": "Experience",
     "private-projects": "Pet Projects",
-    "posts": "Posts",
+    "posts": "LinkedIn posts",
     "certificates": "Certificates"
   },
   "certificates": {
@@ -26,7 +26,7 @@
     "digest-description": "An agent that gathers AI-industry news from RSS and search every morning, removes duplicates and sends a short Telegram digest ranked by my own criteria. A two-stage pipeline saves tokens: a cheap model screens items by headline, the main model summarizes only the shortlisted ones. Links are filled in by code, not the model, so hallucinated URLs can't appear. Runs on a VPS under a systemd timer since September 2026, alerts on failure and tracks the cost of every run."
   },
   "posts": {
-    "title": "posts",
+    "title": "linkedin posts",
     "label": "Post",
     "read": "Read post",
     "back": "Back to home",

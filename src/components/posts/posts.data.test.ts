@@ -46,6 +46,14 @@ describe("site content", () => {
     }
   });
 
+  it("uses a sentence from the post itself as its title, like LinkedIn", () => {
+    for (const post of posts) {
+      for (const version of Object.values(post.versions)) {
+        expect(version.body.replace(/\s+/g, " ")).toContain(version.title);
+      }
+    }
+  });
+
   it("has unique slugs", () => {
     const slugs = posts.map((post) => post.slug);
     expect(new Set(slugs).size).toBe(slugs.length);

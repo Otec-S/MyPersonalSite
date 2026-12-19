@@ -1,5 +1,5 @@
 ---
-title: Сервис выбора съёмного жилья на MCP-сервере 2ГИС
+title: По фото - квартира мечты.
 date: 2026-10-13
 linkedinUrl: https://www.linkedin.com/feed/update/urn:li:activity:7515638136232861697/
 original: true

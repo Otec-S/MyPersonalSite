@@ -1,5 +1,5 @@
 ---
-title: Why an agentic factory when a model can write an app in one prompt
+title: Who needs your agentic factory when a good model can write an app from a single prompt?
 date: 2026-12-15
 linkedinUrl: https://www.linkedin.com/feed/update/urn:li:activity:7538464845373984768/
 ---

@@ -1,5 +1,5 @@
 ---
-title: How Opus 5.5 found a hole in my Telegram bot on a VPS
+title: My Telegram bot on a VPS was minutes away from losing my account.
 date: 2026-12-01
 linkedinUrl: https://www.linkedin.com/feed/update/urn:li:activity:7533419042565660672/
 ---

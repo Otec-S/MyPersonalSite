@@ -19,7 +19,7 @@ describe("Posts section", () => {
 
   it("is an anchored section with a card per post, newest first", () => {
     renderPosts();
-    const section = screen.getByRole("region", { name: "Posts" });
+    const section = screen.getByRole("region", { name: "LinkedIn posts" });
     expect(section).toHaveAttribute("id", "posts");
     const titles = within(section)
       .getAllByRole("heading", { level: 3 })
@@ -42,7 +42,8 @@ describe("Posts section", () => {
     const [first] = posts;
     const card = screen.getByRole("link", { name: first.versions.en.title }).closest("article")!;
     expect(within(card).getByText("December 15, 2026")).toBeInTheDocument();
-    const excerpt = within(card).getByText(/^Who needs your agentic factory/);
+    // The title is the post's first sentence, so the excerpt starts after it.
+    const excerpt = within(card).getByText(/^Colleagues from other companies ask me this/);
     expect(excerpt.textContent!.length).toBeLessThanOrEqual(201);
   });
 
@@ -50,7 +51,7 @@ describe("Posts section", () => {
     await i18n.changeLanguage("ru");
     renderPosts();
     const [first] = posts;
-    expect(screen.getByRole("region", { name: "Публикации" })).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Посты в LinkedIn" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: first.versions.ru.title })).toHaveAttribute(
       "href",
       `${import.meta.env.BASE_URL}ru/posts/${first.slug}/`

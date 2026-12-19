@@ -37,14 +37,14 @@ describe("post page meta tags", () => {
     renderPage();
     const url = `${SITE}en/posts/${SLUG}/`;
     expect(document.title).toBe(
-      "How Opus 5.5 found a hole in my Telegram bot on a VPS — Sergey Grigorash"
+      "My Telegram bot on a VPS was minutes away from losing my account. — Sergey Grigorash"
     );
     expect(head('meta[name="description"]')?.getAttribute("content")).toMatch(
-      /^My Telegram bot on a VPS was minutes away/
+      /^I didn't learn this from a hacker, but from Opus 5.5/
     );
     expect(head('meta[property="og:title"]')).toHaveAttribute(
       "content",
-      "How Opus 5.5 found a hole in my Telegram bot on a VPS"
+      "My Telegram bot on a VPS was minutes away from losing my account."
     );
     expect(head('link[rel="canonical"]')).toHaveAttribute("href", url);
     expect(head('meta[property="og:url"]')).toHaveAttribute("content", url);
@@ -68,7 +68,7 @@ describe("post page meta tags", () => {
     const data = JSON.parse(script!.textContent!);
     expect(data).toMatchObject({
       "@type": "BlogPosting",
-      headline: "How Opus 5.5 found a hole in my Telegram bot on a VPS",
+      headline: "My Telegram bot on a VPS was minutes away from losing my account.",
       datePublished: "2026-12-01",
       inLanguage: "en",
       url: `${SITE}en/posts/${SLUG}/`,

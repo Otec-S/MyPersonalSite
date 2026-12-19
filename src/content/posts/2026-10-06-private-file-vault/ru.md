@@ -1,5 +1,5 @@
 ---
-title: Личное хранилище документов — моё единственное приложение без ИИ
+title: Единственное моё приложение без ИИ внутри я открываю чаще всех остальных.
 date: 2026-10-06
 linkedinUrl: https://www.linkedin.com/feed/update/urn:li:activity:7513098685254119424/
 original: true

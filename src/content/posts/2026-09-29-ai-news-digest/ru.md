@@ -1,5 +1,5 @@
 ---
-title: Утренний AI-дайджест новостей в Telegram
+title: Я немного удивлен, что из прочитавших мой пост никто не использует AI инструменты в частной жизни (или использует, но тайно :)).
 date: 2026-09-29
 linkedinUrl: https://www.linkedin.com/feed/update/urn:li:activity:7510554087369789441/
 original: true

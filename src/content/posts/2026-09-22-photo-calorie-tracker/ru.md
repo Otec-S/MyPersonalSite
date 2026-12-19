@@ -1,5 +1,5 @@
 ---
-title: Счётчик калорий по фото — AI в частной жизни
+title: Я больше года работаю AI Driven разработчиком в EPAM.
 date: 2026-09-22
 linkedinUrl: https://www.linkedin.com/feed/update/urn:li:activity:7508027550665768961/
 original: true

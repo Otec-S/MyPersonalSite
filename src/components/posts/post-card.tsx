@@ -2,7 +2,7 @@ import { FC } from "react";
 import { useTranslation } from "react-i18next";
 import { ArrowLink } from "@assets/icons";
 import { buildPath } from "@components/shared/routing";
-import { makeExcerpt, type Post } from "./post-parser";
+import { makeExcerpt, textAfterTitle, type Post } from "./post-parser";
 import { toPostLang } from "./posts.data";
 import { formatPostDate } from "./format-date";
 import styles from "./post-card.module.css";
@@ -32,7 +32,7 @@ const PostCard: FC<Props> = ({ post }) => {
             </span>
           </a>
         </h3>
-        <p className={styles.excerpt}>{makeExcerpt(version.body)}</p>
+        <p className={styles.excerpt}>{makeExcerpt(textAfterTitle(version.body, version.title))}</p>
         <a className={styles.readLink} href={href}>
           {t("posts.read")}
         </a>

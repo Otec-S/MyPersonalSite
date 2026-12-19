@@ -3,6 +3,8 @@ import {
   buildPost,
   linkify,
   makeExcerpt,
+  stripLeadingTitle,
+  textAfterTitle,
   parseFrontmatter,
   parsePostFile,
   toParagraphs,
@@ -95,6 +97,33 @@ describe("linkify", () => {
 
   it("returns plain text untouched", () => {
     expect(linkify("#AI #LLM")).toEqual([{ type: "text", value: "#AI #LLM" }]);
+  });
+});
+
+describe("stripLeadingTitle", () => {
+  it("drops the title when the text starts with it", () => {
+    expect(stripLeadingTitle("Title line?\n\nNext paragraph", "Title line?")).toBe("Next paragraph");
+  });
+
+  it("keeps the rest of a first line that holds more than the title", () => {
+    expect(stripLeadingTitle("Short one. And more.\nLine 2", "Short one.")).toBe("And more.\nLine 2");
+  });
+
+  it("leaves the text alone when it doesn't start with the title", () => {
+    expect(stripLeadingTitle("Hi everyone!\n\nTitle line", "Title line")).toBe(
+      "Hi everyone!\n\nTitle line"
+    );
+  });
+});
+
+describe("textAfterTitle", () => {
+  it("skips a greeting and the title so a card doesn't repeat its heading", () => {
+    expect(textAfterTitle("Hi everyone!\n\nTitle line.\nRest of it", "Title line.")).toBe("Rest of it");
+  });
+
+  it("falls back to the whole text when the title isn't near the start", () => {
+    const body = `${"word ".repeat(80)}Title line. Rest`;
+    expect(textAfterTitle(body, "Title line.")).toBe(body);
   });
 });
 

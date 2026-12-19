@@ -1,5 +1,5 @@
 ---
-title: Sphinx и llmspeed — два полезных AI-инструмента
+title: Вы сами-то поняли, что написали? 😊
 date: 2026-10-20
 linkedinUrl: https://www.linkedin.com/feed/update/urn:li:activity:7518171183767515136/
 original: true

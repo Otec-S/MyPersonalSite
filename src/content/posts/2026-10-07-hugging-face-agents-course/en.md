@@ -1,5 +1,5 @@
 ---
-title: Hugging Face course on agentic frameworks
+title: Probably a great way to get up to speed on the topic quickly!
 date: 2026-10-07
 linkedinUrl: https://www.linkedin.com/feed/update/urn:li:activity:7513448841313050624/
 ---

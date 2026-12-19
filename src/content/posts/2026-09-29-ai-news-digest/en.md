@@ -1,5 +1,5 @@
 ---
-title: A morning AI news digest in Telegram
+title: Every morning I drink my coffee and read a digest of the latest AI news.
 date: 2026-09-29
 linkedinUrl: https://www.linkedin.com/feed/update/urn:li:activity:7510554087369789441/
 ---

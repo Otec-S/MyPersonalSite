@@ -7,6 +7,8 @@ import {
   linkify,
   makeExcerpt,
   POST_LANGS,
+  stripLeadingTitle,
+  textAfterTitle,
   toParagraphs,
   type Lang,
   type Post,
@@ -26,13 +28,14 @@ const absoluteUrl = (path: string) => toAbsoluteUrl(path, BASE, import.meta.env.
 
 const postMeta = (post: Post, lang: Lang): PageMeta => {
   const version = post.versions[lang];
+  const description = makeExcerpt(textAfterTitle(version.body, version.title), 160);
   const urls = Object.fromEntries(
     POST_LANGS.map((l) => [l, absoluteUrl(buildPath(BASE, l, { page: "post", slug: post.slug }))])
   ) as Record<Lang, string>;
 
   return {
     title: version.title,
-    description: makeExcerpt(version.body, 160),
+    description,
     url: urls[lang],
     locale: lang === "ru" ? "ru_RU" : "en_US",
     type: "article",
@@ -42,7 +45,7 @@ const postMeta = (post: Post, lang: Lang): PageMeta => {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
       headline: version.title,
-      description: makeExcerpt(version.body, 160),
+      description,
       datePublished: post.date,
       inLanguage: lang,
       url: urls[lang],
@@ -107,7 +110,7 @@ const PostArticle: FC<{ post: Post; lang: Lang }> = ({ post, lang }) => {
             </span>
           )}
         </p>
-        <PostText body={version.body} />
+        <PostText body={stripLeadingTitle(version.body, version.title)} />
         <a
           className={styles.originalLink}
           href={post.linkedinUrl}

@@ -33,9 +33,12 @@ overwrite an existing post.
 
 ## 3. Fill them in
 
-- `title`: a short headline built from the post's first line, one line, no
-  quotes needed. The original file gets a title in the original language,
-  the other file a translated title.
+- `title`: the post's first sentence, exactly as on LinkedIn (emoji
+  included). If the post opens with a bare greeting like "Всем привет!",
+  use the first sentence after it. In the translated file, use the first
+  sentence of the translation. The site shows it as the heading and doesn't
+  repeat it at the start of the text. The tests check that the title is a
+  sentence from the post.
 - Body of the original file: the post text exactly as pasted. Only fix
   LinkedIn artifacts: remove `**` markers, "(edited)", "see more", and add a
   line break where two paragraphs were glued together. Keep emoji, hashtags

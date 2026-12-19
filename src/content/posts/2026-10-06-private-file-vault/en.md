@@ -1,5 +1,5 @@
 ---
-title: My private document vault — the only app of mine with no AI
+title: The only app of mine with no AI inside is the one I open more often than any other.
 date: 2026-10-06
 linkedinUrl: https://www.linkedin.com/feed/update/urn:li:activity:7513098685254119424/
 ---

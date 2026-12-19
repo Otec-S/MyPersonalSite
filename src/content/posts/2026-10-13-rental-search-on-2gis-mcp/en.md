@@ -1,5 +1,5 @@
 ---
-title: A rental-picking service on the 2GIS MCP server
+title: The listing photos look perfect.
 date: 2026-10-13
 linkedinUrl: https://www.linkedin.com/feed/update/urn:li:activity:7515638136232861697/
 ---

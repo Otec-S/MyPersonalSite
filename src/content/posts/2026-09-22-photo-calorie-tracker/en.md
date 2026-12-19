@@ -1,5 +1,5 @@
 ---
-title: A photo calorie tracker — AI in everyday life
+title: A year of building AI tools at work.
 date: 2026-09-22
 linkedinUrl: https://www.linkedin.com/feed/update/urn:li:activity:7508027550665768961/
 ---

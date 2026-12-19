@@ -101,7 +101,7 @@ public/locales/
 
 ```markdown
 ---
-title: Короткий заголовок
+title: Первое предложение поста, как в LinkedIn
 date: 2026-12-15
 linkedinUrl: https://www.linkedin.com/feed/update/urn:li:activity:7538464845373984768/
 original: true

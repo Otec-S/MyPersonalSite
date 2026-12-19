@@ -24,11 +24,16 @@ describe("PostPage", () => {
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: "Sphinx и llmspeed — два полезных AI-инструмента",
+        name: "Вы сами-то поняли, что написали? 😊",
       })
     ).toBeInTheDocument();
     expect(screen.getByText("20 октября 2026 г.")).toBeInTheDocument();
     expect(screen.getByText(/Круть!/)).toBeInTheDocument();
+  });
+
+  it("doesn't repeat the title as the first line of the text", () => {
+    renderPage();
+    expect(screen.getAllByText(/Вы сами-то поняли/)).toHaveLength(1);
   });
 
   it("turns URLs in the text into safe external links", () => {
@@ -60,7 +65,7 @@ describe("PostPage", () => {
     renderPage();
     expect(screen.getByText("Translated from Russian")).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { level: 1, name: "Sphinx and llmspeed — two handy AI tools" })
+      screen.getByRole("heading", { level: 1, name: "Do you actually understand what you just wrote? 😊" })
     ).toBeInTheDocument();
   });
 

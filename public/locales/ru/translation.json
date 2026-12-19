@@ -8,7 +8,7 @@
     "about": "Обо мне",
     "experience": "Опыт",
     "private-projects": "Пет-проекты",
-    "posts": "Публикации",
+    "posts": "Посты в LinkedIn",
     "certificates": "Сертификаты"
   },
   "certificates": {
@@ -27,7 +27,7 @@
   },
 
   "posts": {
-    "title": "публикации",
+    "title": "посты в linkedin",
     "label": "Пост",
     "read": "Читать пост",
     "back": "На главную",
