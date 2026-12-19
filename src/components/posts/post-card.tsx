@@ -1,6 +1,6 @@
 import { FC } from "react";
 import { useTranslation } from "react-i18next";
-import { ArrowLink } from "@assets/icons";
+import { ArrowLink, LinkedInIcon } from "@assets/icons";
 import { buildPath } from "@components/shared/routing";
 import { makeExcerpt, textAfterTitle, type Post } from "./post-parser";
 import { toPostLang } from "./posts.data";
@@ -21,7 +21,15 @@ const PostCard: FC<Props> = ({ post }) => {
     <article className={styles.card}>
       <span className={styles.activeCard}></span>
       <header className={styles.header}>
-        <time dateTime={post.date}>{formatPostDate(post.date, lang)}</time>
+        <span className={styles.label}>
+          <span className={styles.labelIcon} aria-hidden="true">
+            <LinkedInIcon />
+          </span>
+          {t("posts.label")}
+        </span>
+        <time className={styles.date} dateTime={post.date}>
+          {formatPostDate(post.date, lang)}
+        </time>
       </header>
       <div className={styles.body}>
         <h3 className={styles.title}>

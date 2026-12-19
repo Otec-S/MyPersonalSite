@@ -47,6 +47,14 @@ describe("Posts section", () => {
     expect(excerpt.textContent!.length).toBeLessThanOrEqual(201);
   });
 
+  it("labels each card as a LinkedIn post, like pet project cards", () => {
+    renderPosts();
+    const [first] = posts;
+    const card = screen.getByRole("link", { name: first.versions.en.title }).closest("article")!;
+    const label = within(card).getByText("LinkedIn post");
+    expect(label.closest("header")).toContainElement(within(card).getByText("December 15, 2026"));
+  });
+
   it("switches titles and links with the language", async () => {
     await i18n.changeLanguage("ru");
     renderPosts();
@@ -57,5 +65,6 @@ describe("Posts section", () => {
       `${import.meta.env.BASE_URL}ru/posts/${first.slug}/`
     );
     expect(screen.getByText("15 декабря 2026 г.")).toBeInTheDocument();
+    expect(screen.getAllByText("Пост в LinkedIn")).toHaveLength(posts.length);
   });
 });
