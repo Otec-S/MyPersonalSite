@@ -7,6 +7,8 @@ import { readFile, writeFile, mkdir, stat } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer";
+import { listPosts } from "./posts-manifest.mjs";
+import { buildSitemap } from "./sitemap.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..");
@@ -50,7 +52,7 @@ const MIME_TYPES = {
   ".woff2": "font/woff2",
 };
 
-function startServer(rootDir, urlBase) {
+function startServer(rootDir, urlBase, fallbackHtml) {
   const server = createServer(async (req, res) => {
     try {
       let urlPath = decodeURIComponent(req.url.split("?")[0]);
@@ -69,8 +71,13 @@ function startServer(rootDir, urlBase) {
         if (stats.isDirectory()) {
           filePath = path.join(filePath, "index.html");
         }
+        await stat(filePath);
       } catch {
-        filePath = path.join(rootDir, "index.html");
+        // Unknown paths get the original (not yet prerendered) app shell,
+        // like a SPA fallback, so the client router decides what to render.
+        res.writeHead(200, { "Content-Type": MIME_TYPES[".html"] });
+        res.end(fallbackHtml);
+        return;
       }
 
       const ext = path.extname(filePath);
@@ -111,7 +118,9 @@ async function writeSnapshot(destPath, html) {
 }
 
 async function main() {
-  const { server, port } = await startServer(distPath, normalizedBase);
+  const templateHtml = await readFile(path.join(distPath, "index.html"), "utf-8");
+  const { server, port } = await startServer(distPath, normalizedBase, templateHtml);
+  const posts = listPosts(path.join(root, "src", "content", "posts"));
 
   // CI runners (GitHub Actions) don't have unprivileged user namespaces, so
   // Chrome's setuid sandbox fails to initialize there. The runner is a
@@ -124,6 +133,17 @@ async function main() {
   try {
     const page = await browser.newPage();
     page.on("pageerror", (err) => console.error("[prerender][pageerror]", err));
+    // Only the local build is needed for a snapshot. Blocking third-party
+    // requests keeps analytics (Umami) from counting every prerendered page.
+    await page.setRequestInterception(true);
+    page.on("request", (request) => {
+      const { hostname } = new URL(request.url());
+      if (hostname === "127.0.0.1" || request.url().startsWith("data:")) {
+        request.continue();
+      } else {
+        request.abort();
+      }
+    });
 
     // English snapshot: the template's canonical/og:url/hreflang already
     // point at the `en/` URL, so the same captured HTML is correct for both
@@ -158,6 +178,35 @@ async function main() {
     );
     const ruHtml = await page.content();
     await writeSnapshot(path.join(distPath, "ru", "index.html"), ruHtml);
+
+    // Post pages set their own title, canonical, hreflang and JSON-LD at
+    // runtime (usePageMeta), so the snapshot already carries them.
+    for (const { slug } of posts) {
+      for (const lng of ["en", "ru"]) {
+        const route = `${lng}/posts/${slug}/`;
+        await page.goto(`http://127.0.0.1:${port}${normalizedBase}${route}`, {
+          waitUntil: "networkidle0",
+          timeout: 30000,
+        });
+        await waitForReady(page);
+        await writeSnapshot(path.join(distPath, route, "index.html"), await page.content());
+      }
+    }
+
+    // GitHub Pages serves 404.html for unknown addresses.
+    await page.goto(`http://127.0.0.1:${port}${normalizedBase}404/`, {
+      waitUntil: "networkidle0",
+      timeout: 30000,
+    });
+    await waitForReady(page);
+    await writeSnapshot(path.join(distPath, "404.html"), await page.content());
+
+    await writeFile(
+      path.join(distPath, "sitemap.xml"),
+      buildSitemap(normalizedSiteUrl, posts),
+      "utf-8"
+    );
+    console.log(`[prerender] Sitemap written with ${posts.length} posts`);
   } finally {
     await browser.close();
     server.close();
