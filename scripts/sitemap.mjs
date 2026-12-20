@@ -1,15 +1,25 @@
 // Builds sitemap.xml for the home page and every post, both languages.
 const LANGS = ["en", "ru"];
 
+const escapeXml = (value) =>
+  String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
+
 function urlEntry(urls, lang, lastmod) {
   const alternates = LANGS.map(
-    (alt) => `    <xhtml:link rel="alternate" hreflang="${alt}" href="${urls[alt]}" />`
+    (alt) => `    <xhtml:link rel="alternate" hreflang="${escapeXml(alt)}" href="${escapeXml(urls[alt])}" />`
   );
-  alternates.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${urls.en}" />`);
+  alternates.push(
+    `    <xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(urls.en)}" />`
+  );
   return [
     "  <url>",
-    `    <loc>${urls[lang]}</loc>`,
-    ...(lastmod ? [`    <lastmod>${lastmod}</lastmod>`] : []),
+    `    <loc>${escapeXml(urls[lang])}</loc>`,
+    ...(lastmod ? [`    <lastmod>${escapeXml(lastmod)}</lastmod>`] : []),
     ...alternates,
     "  </url>",
   ].join("\n");

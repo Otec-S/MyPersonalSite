@@ -24,19 +24,6 @@ function parseArgs(argv) {
   return args;
 }
 
-const { outDir, base, siteUrl } = parseArgs(process.argv.slice(2));
-if (!outDir || !base || !siteUrl) {
-  console.error(
-    "Usage: node scripts/prerender.mjs --outDir <dist|dist2> --base </path/> --siteUrl <https://...//>"
-  );
-  process.exit(1);
-}
-
-const distPath = path.resolve(root, outDir);
-const normalizedBase = base.endsWith("/") ? base : `${base}/`;
-const normalizedSiteUrl = siteUrl.endsWith("/") ? siteUrl : `${siteUrl}/`;
-const ruUrl = `${normalizedSiteUrl}ru/`;
-
 const MIME_TYPES = {
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
@@ -52,19 +39,44 @@ const MIME_TYPES = {
   ".woff2": "font/woff2",
 };
 
-function startServer(rootDir, urlBase, fallbackHtml) {
+function isInsideRoot(candidatePath, resolvedRoot) {
+  const rel = path.relative(resolvedRoot, candidatePath);
+  return rel !== ".." && !rel.startsWith(`..${path.sep}`) && !path.isAbsolute(rel);
+}
+
+export function startServer(rootDir, urlBase, fallbackHtml) {
+  const resolvedRoot = path.resolve(rootDir);
+
   const server = createServer(async (req, res) => {
     try {
-      let urlPath = decodeURIComponent(req.url.split("?")[0]);
+      let urlPath;
+      try {
+        urlPath = decodeURIComponent((req.url ?? "/").split("?")[0]);
+      } catch {
+        res.writeHead(400).end("Bad request");
+        return;
+      }
+
+      if (urlPath.includes("\0")) {
+        res.writeHead(400).end("Bad request");
+        return;
+      }
+
       if (!urlPath.startsWith(urlBase)) {
         res.writeHead(404).end("Not found");
         return;
       }
+
       let relativePath = urlPath.slice(urlBase.length);
       if (relativePath === "" || relativePath.endsWith("/")) {
         relativePath += "index.html";
       }
-      let filePath = path.join(rootDir, relativePath);
+
+      let filePath = path.resolve(resolvedRoot, `.${path.sep}${relativePath}`);
+      if (!isInsideRoot(filePath, resolvedRoot)) {
+        res.writeHead(403).end("Forbidden");
+        return;
+      }
 
       try {
         const stats = await stat(filePath);
@@ -85,7 +97,8 @@ function startServer(rootDir, urlBase, fallbackHtml) {
       res.writeHead(200, { "Content-Type": MIME_TYPES[ext] ?? "application/octet-stream" });
       res.end(content);
     } catch (err) {
-      res.writeHead(500).end(String(err));
+      console.error("[prerender][server]", err);
+      res.writeHead(500).end("Internal server error");
     }
   });
 
@@ -95,6 +108,26 @@ function startServer(rootDir, urlBase, fallbackHtml) {
       resolve({ server, port });
     });
   });
+}
+
+export function isAllowedRequestUrl(requestUrl, localOrigin) {
+  if (requestUrl.startsWith("data:")) return true;
+  try {
+    return new URL(requestUrl).origin === localOrigin;
+  } catch {
+    return false;
+  }
+}
+
+export function getLaunchArgs(env = process.env) {
+  // CI runners (GitHub Actions) don't have unprivileged user namespaces, so
+  // Chrome's setuid sandbox fails to initialize there. Keep the sandbox on
+  // local developer machines.
+  return env.CI ? ["--no-sandbox", "--disable-setuid-sandbox"] : [];
+}
+
+export function formatSnapshotHtml(html) {
+  return /^\s*<!doctype\b/i.test(html) ? html : `<!doctype html>\n${html}`;
 }
 
 async function waitForReady(page) {
@@ -113,32 +146,33 @@ async function waitForReady(page) {
 
 async function writeSnapshot(destPath, html) {
   await mkdir(path.dirname(destPath), { recursive: true });
-  await writeFile(destPath, `<!doctype html>\n${html}`, "utf-8");
+  await writeFile(destPath, formatSnapshotHtml(html), "utf-8");
   console.log(`[prerender] Snapshot written to ${destPath}`);
 }
 
-async function main() {
+async function runPrerender({ outDir, base, siteUrl }) {
+  const distPath = path.resolve(root, outDir);
+  const normalizedBase = base.endsWith("/") ? base : `${base}/`;
+  const normalizedSiteUrl = siteUrl.endsWith("/") ? siteUrl : `${siteUrl}/`;
+  const ruUrl = `${normalizedSiteUrl}ru/`;
+
   const templateHtml = await readFile(path.join(distPath, "index.html"), "utf-8");
   const { server, port } = await startServer(distPath, normalizedBase, templateHtml);
+  const localOrigin = `http://127.0.0.1:${port}`;
   const posts = listPosts(path.join(root, "src", "content", "posts"));
 
-  // CI runners (GitHub Actions) don't have unprivileged user namespaces, so
-  // Chrome's setuid sandbox fails to initialize there. The runner is a
-  // disposable container rendering only our own bundle, so disabling the
-  // sandbox here is the standard, low-risk fix.
   const browser = await puppeteer.launch({
     headless: "new",
-    args: ["--no-sandbox", "--disable-setuid-sandbox"],
+    args: getLaunchArgs(),
   });
   try {
     const page = await browser.newPage();
     page.on("pageerror", (err) => console.error("[prerender][pageerror]", err));
-    // Only the local build is needed for a snapshot. Blocking third-party
-    // requests keeps analytics (Umami) from counting every prerendered page.
+    // Only the local build server is needed for a snapshot. Blocking external
+    // and other-port requests prevents analytics pings and local SSRF.
     await page.setRequestInterception(true);
     page.on("request", (request) => {
-      const { hostname } = new URL(request.url());
-      if (hostname === "127.0.0.1" || request.url().startsWith("data:")) {
+      if (isAllowedRequestUrl(request.url(), localOrigin)) {
         request.continue();
       } else {
         request.abort();
@@ -148,7 +182,7 @@ async function main() {
     // English snapshot: the template's canonical/og:url/hreflang already
     // point at the `en/` URL, so the same captured HTML is correct for both
     // the root URL (canonicalized to en/) and the en/ URL itself.
-    await page.goto(`http://127.0.0.1:${port}${normalizedBase}en/`, {
+    await page.goto(`${localOrigin}${normalizedBase}en/`, {
       waitUntil: "networkidle0",
       timeout: 30000,
     });
@@ -159,17 +193,17 @@ async function main() {
 
     // Russian snapshot: needs its own canonical/og:url/og:locale, but must
     // keep the hreflang="en" alternate link pointing at the en/ URL.
-    await page.goto(`http://127.0.0.1:${port}${normalizedBase}ru/`, {
+    await page.goto(`${localOrigin}${normalizedBase}ru/`, {
       waitUntil: "networkidle0",
       timeout: 30000,
     });
     await waitForReady(page);
     await page.evaluate(
-      (ruUrl) => {
-        document.querySelector('link[rel="canonical"]')?.setAttribute("href", ruUrl);
+      (targetRuUrl) => {
+        document.querySelector('link[rel="canonical"]')?.setAttribute("href", targetRuUrl);
         document
           .querySelector('meta[property="og:url"]')
-          ?.setAttribute("content", ruUrl);
+          ?.setAttribute("content", targetRuUrl);
         document
           .querySelector('meta[property="og:locale"]')
           ?.setAttribute("content", "ru_RU");
@@ -184,7 +218,7 @@ async function main() {
     for (const { slug } of posts) {
       for (const lng of ["en", "ru"]) {
         const route = `${lng}/posts/${slug}/`;
-        await page.goto(`http://127.0.0.1:${port}${normalizedBase}${route}`, {
+        await page.goto(`${localOrigin}${normalizedBase}${route}`, {
           waitUntil: "networkidle0",
           timeout: 30000,
         });
@@ -194,7 +228,7 @@ async function main() {
     }
 
     // GitHub Pages serves 404.html for unknown addresses.
-    await page.goto(`http://127.0.0.1:${port}${normalizedBase}404/`, {
+    await page.goto(`${localOrigin}${normalizedBase}404/`, {
       waitUntil: "networkidle0",
       timeout: 30000,
     });
@@ -213,7 +247,17 @@ async function main() {
   }
 }
 
-main().catch((err) => {
-  console.error("[prerender] Failed:", err);
-  process.exit(1);
-});
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const { outDir, base, siteUrl } = parseArgs(process.argv.slice(2));
+  if (!outDir || !base || !siteUrl) {
+    console.error(
+      "Usage: node scripts/prerender.mjs --outDir <dist|dist2> --base </path/> --siteUrl <https://...//>"
+    );
+    process.exit(1);
+  }
+
+  runPrerender({ outDir, base, siteUrl }).catch((err) => {
+    console.error("[prerender] Failed:", err);
+    process.exit(1);
+  });
+}

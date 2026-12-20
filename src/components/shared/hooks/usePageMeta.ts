@@ -88,7 +88,8 @@ const usePageMeta = (meta: PageMeta): void => {
       const script = document.createElement("script");
       script.type = "application/ld+json";
       script.dataset.page = "post";
-      script.textContent = JSON.stringify(current.jsonLd);
+      // Escape "<" so Puppeteer's page.content() cannot emit a raw "</script>" into prerendered HTML.
+      script.textContent = JSON.stringify(current.jsonLd).replace(/</g, "\\u003c");
       document.head.appendChild(script);
     }
   }, [serialized]);

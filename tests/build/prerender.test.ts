@@ -42,6 +42,7 @@ describe.each(posts)("post $slug", ({ slug }) => {
     expect(attr(html, /<meta property="og:type" content="([^"]+)"/)).toBe("article");
     expect(html).toContain('"@type":"BlogPosting"');
     expect(html).toContain(`<html lang="${lang}"`);
+    expect(html.match(/<!doctype html>/gi)).toHaveLength(1);
   });
 });
 

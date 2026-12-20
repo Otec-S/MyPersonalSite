@@ -7,7 +7,7 @@ export const RESUME_LINKS = {
 
 export const SOCIAL_LINKS = {
   github: "https://github.com/Otec-S",
-  linkedin: "http://www.linkedin.com/in/sergey-grigorash",
+  linkedin: "https://www.linkedin.com/in/sergey-grigorash",
   telegram: "https://t.me/Otec_S",
   email: "mailto:sergey.adviser@gmail.com",
 } as const;
