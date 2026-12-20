@@ -80,7 +80,7 @@ export const projects: Project[] = [
       "Nginx",
       "PM2",
     ],
-    liveUrl: "https://78-47-166-130.sslip.io",
+    liveUrl: "https://calories.sergeygrigorash.com",
     repoUrl: "https://github.com/Otec-S/calorie-tracker",
     screenshots: screenshotsByProject.get("calorie-tracker") ?? [],
   },
