@@ -20,6 +20,8 @@
 .card:hover .activeCard {
   background-color: var(--color-surface-card-hover);
   opacity: var(--card-hover-opacity);
+  border: 1px solid var(--color-border-card-hover, transparent);
+  box-shadow: var(--shadow-card-hover, none);
 
   @media (max-width: 767px) {
     background-color: inherit;

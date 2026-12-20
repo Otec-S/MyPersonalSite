@@ -37,31 +37,32 @@
 }
 
 :root[data-theme="light"] {
-  --color-font-primary: #0f172a;
-  --color-font-secondary: #475569;
-  --color-font-tertiary: #047857;
-  --color-link: #1e293b;
-  --color-background: #f8fafc;
-  --color-background-rgba: rgba(248, 250, 252, 0.75);
-  --color-background-secondary: rgba(4, 120, 87, 0.08);
-  --color-link-hover: #0f766e;
-  --color-gradient: rgba(29, 78, 216, 0.12);
-  --color-surface-tile: #ffffff;
-  --color-surface-tile-hover: #f1f5f9;
-  --color-border-tile: rgba(15, 23, 42, 0.1);
-  --color-border-tile-hover: rgba(15, 118, 110, 0.35);
-  --color-surface-card-hover: #e2e8f0;
-  --color-social-icon-hover: #0f172a;
-  --color-toggle-track: rgba(15, 23, 42, 0.08);
-  --color-toggle-track-hover: rgba(15, 23, 42, 0.14);
-  --color-glint: rgba(6, 78, 59, 0.55);
-  --glint-border-width: 2px;
-  --card-hover-opacity: 0.6;
-  --shadow-tile: 0 1px 2px rgba(15, 23, 42, 0.06);
-  --color-border-media: rgba(15, 23, 42, 0.12);
-  --shadow-modal: 0 25px 50px -12px rgba(15, 23, 42, 0.18);
-  --color-close-hover-bg: rgba(15, 118, 110, 0.12);
-  --color-scrollbar: rgba(100, 116, 139, 0.45);
+  --color-font-primary: #09090b;
+  --color-font-secondary: #52525b;
+  --color-font-tertiary: #27272a;
+  --color-link: #09090b;
+  --color-background: #ffffff;
+  --color-background-rgba: rgba(255, 255, 255, 0.85);
+  --color-background-secondary: #f4f4f5;
+  --color-link-hover: #0070f3;
+  --color-gradient: transparent;
+  --color-surface-tile: #fafafa;
+  --color-surface-tile-hover: #f4f4f5;
+  --color-border-tile: #e4e4e7;
+  --color-border-tile-hover: #d4d4d8;
+  --color-surface-card-hover: #fafafa;
+  --color-border-card-hover: #e4e4e7;
+  --shadow-card-hover: 0 4px 12px rgba(0, 0, 0, 0.04);
+  --color-social-icon-hover: #09090b;
+  --color-toggle-track: #f4f4f5;
+  --color-toggle-track-hover: #e4e4e7;
+  --color-glint: rgba(9, 9, 11, 0.25);
+  --card-hover-opacity: 1;
+  --shadow-tile: none;
+  --color-border-media: #e4e4e7;
+  --shadow-modal: 0 25px 50px -12px rgba(9, 9, 11, 0.16);
+  --color-close-hover-bg: rgba(0, 112, 243, 0.08);
+  --color-scrollbar: #d4d4d8;
   color-scheme: light;
 }
 

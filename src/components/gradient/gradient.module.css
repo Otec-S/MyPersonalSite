@@ -12,3 +12,7 @@
     transparent 80%
   );
 }
+
+:global(:root[data-theme="light"]) .gradient {
+  display: none;
+}

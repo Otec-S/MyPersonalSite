@@ -44,7 +44,7 @@ describe("ThemeToggle", () => {
     expect(document.documentElement).toHaveAttribute("data-theme", "light");
     expect(document.querySelector('meta[name="theme-color"]')).toHaveAttribute(
       "content",
-      "#f8fafc"
+      "#ffffff"
     );
     expect(screen.getByRole("button", { name: "Switch to dark theme" })).toBeInTheDocument();
   });
@@ -73,7 +73,7 @@ describe("ThemeToggle", () => {
     expect(document.documentElement).toHaveAttribute("data-theme", "light");
     expect(document.querySelector('meta[name="theme-color"]')).toHaveAttribute(
       "content",
-      "#f8fafc"
+      "#ffffff"
     );
   });
 });

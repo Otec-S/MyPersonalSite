@@ -22,7 +22,7 @@ const applyTheme = (theme: Theme) => {
   document.documentElement.setAttribute("data-theme", theme);
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) {
-    meta.setAttribute("content", theme === "light" ? "#f8fafc" : "#0f172a");
+    meta.setAttribute("content", theme === "light" ? "#ffffff" : "#0f172a");
   }
 };
 
