@@ -167,6 +167,8 @@ async function runPrerender({ outDir, base, siteUrl }) {
   });
   try {
     const page = await browser.newPage();
+    await page.setViewport({ width: 1280, height: 800 });
+    await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]);
     page.on("pageerror", (err) => console.error("[prerender][pageerror]", err));
     // Only the local build server is needed for a snapshot. Blocking external
     // and other-port requests prevents analytics pings and local SSRF.

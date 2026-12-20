@@ -72,7 +72,7 @@ This is the one piece of cross-file logic worth knowing up front — several com
 
 ### Light/dark theme
 
-`theme-toggle.tsx` (`src/components/theme-toggle/`) reads/writes a `data-theme` attribute on `document.documentElement` (`"light"` or `"dark"`), persisted to `localStorage` (key `theme`) and falling back to `prefers-color-scheme` on first load. Toggled from a button in `header.tsx`. Theme-dependent styling lives in CSS via `[data-theme="light"]`/`[data-theme="dark"]` selectors, not component logic — new colors should go through CSS custom properties rather than JS branching.
+`theme-toggle.tsx` (`src/components/theme-toggle/`) reads/writes a `data-theme` attribute on `document.documentElement` (`"light"` or `"dark"`), defaulting to `"dark"` and persisting explicit user switches to `localStorage` (key `theme`). Toggled from a button in `header.tsx`. Theme-dependent styling lives in CSS via `[data-theme="light"]`/`[data-theme="dark"]` selectors, not component logic — new colors should go through CSS custom properties rather than JS branching.
 
 ### Certificates are auto-discovered, not registered
 

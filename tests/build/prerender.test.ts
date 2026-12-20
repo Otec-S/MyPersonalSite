@@ -52,6 +52,8 @@ describe("home pages", () => {
     expect(html).toContain('id="posts"');
     expect(html).toContain(escapeHtml(titleOf(posts[0].slug, lang)));
     expect(attr(html, /<link rel="canonical" href="([^"]+)"/)).toBe(`${siteUrl}${lang}/`);
+    expect(html).toContain("&gt;</span>5</div>");
+    expect(html).not.toContain("&gt;</span>0</div>");
   });
 });
 

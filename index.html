@@ -44,7 +44,19 @@
   <body>
     <script>
       (function () {
-        document.documentElement.setAttribute("data-theme", "dark");
+        var theme = "dark";
+        try {
+          if (localStorage.getItem("theme") === "light") {
+            theme = "light";
+          }
+        } catch (e) {}
+        document.documentElement.setAttribute("data-theme", theme);
+        if (theme === "light") {
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) {
+            meta.setAttribute("content", "#f8fafc");
+          }
+        }
       })();
     </script>
     <div id="root"></div>

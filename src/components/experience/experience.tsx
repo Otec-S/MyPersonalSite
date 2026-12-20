@@ -7,7 +7,7 @@ import { useTranslation } from "react-i18next";
 
 const Experience: FC = () => {
   const { t, i18n } = useTranslation();
-  const currentLanguage = i18n.language;
+  const currentLanguage = i18n.resolvedLanguage;
   const nbsp = "\u00A0";
 
   return (
