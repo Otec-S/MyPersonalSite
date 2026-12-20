@@ -38,8 +38,9 @@ const Header: FC<Props> = ({ isHome = true }) => {
     };
   }, []);
 
-  // Other pages have their own h1, so the name is a plain block there.
+  // Other pages have their own h1, so the name and subtitle are plain blocks there.
   const TitleTag = isHome ? "h1" : "p";
+  const SubTitleTag = isHome ? "h2" : "p";
   const homePath = buildPath(import.meta.env.BASE_URL, i18n.resolvedLanguage ?? "en", {
     page: "home",
   });
@@ -57,7 +58,7 @@ const Header: FC<Props> = ({ isHome = true }) => {
                       ? `${styles.lngButton} ${styles.lngButtonActive}`
                       : `${styles.lngButton}`
                   }
-                  type="submit"
+                  type="button"
                   onClick={() => i18n.changeLanguage(lng)}
                 >
                   {lngs[lng].nativeName}
@@ -75,9 +76,9 @@ const Header: FC<Props> = ({ isHome = true }) => {
             {t("header.my-name")}
           </a>
         </TitleTag>
-        <h2 className={styles.headerSubTitle}>
+        <SubTitleTag className={styles.headerSubTitle}>
           AI Driven Fullstack Engineer — React · TypeScript · Node.js
-        </h2>
+        </SubTitleTag>
         <p className={styles.text}>{t("header.slogan")}</p>
         <p className={styles.location}>{t("header.location")}</p>
         <Navigation isHome={isHome} />

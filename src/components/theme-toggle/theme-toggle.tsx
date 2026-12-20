@@ -1,4 +1,5 @@
 import { FC, useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import styles from "./theme-toggle.module.css";
 
 export type Theme = "dark" | "light";
@@ -26,6 +27,7 @@ const applyTheme = (theme: Theme) => {
 };
 
 const ThemeToggle: FC = () => {
+  const { t } = useTranslation();
   const [theme, setTheme] = useState<Theme>(resolveInitialTheme);
 
   useEffect(() => {
@@ -44,15 +46,15 @@ const ThemeToggle: FC = () => {
     });
   };
 
-  const nextTheme = theme === "dark" ? "light" : "dark";
+  const label = theme === "dark" ? t("theme.switchToLight") : t("theme.switchToDark");
 
   return (
     <button
       type="button"
       className={styles.button}
       onClick={toggle}
-      aria-label={`Switch to ${nextTheme} theme`}
-      title={`Switch to ${nextTheme} theme`}
+      aria-label={label}
+      title={label}
     >
       {theme === "dark" ? (
         <svg

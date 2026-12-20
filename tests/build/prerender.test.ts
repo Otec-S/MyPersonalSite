@@ -80,3 +80,16 @@ describe("sitemap.xml", () => {
     expect(read("robots.txt")).toContain(`Sitemap: ${siteUrl}sitemap.xml`);
   });
 });
+
+describe("security headers (.htaccess)", () => {
+  it("is emitted for the root build with CSP hash and standard security headers", () => {
+    const htaccess = read(".htaccess");
+    expect(htaccess).toContain("ErrorDocument 404 /404.html");
+    expect(htaccess).toMatch(/script-src 'self' 'sha256-[A-Za-z0-9+/=]+' https:\/\/cloud\.umami\.is;/);
+    expect(htaccess).not.toMatch(/script-src[^;]*'unsafe-inline'/);
+    expect(htaccess).toContain('X-Content-Type-Options "nosniff"');
+    expect(htaccess).toContain('X-Frame-Options "DENY"');
+    expect(htaccess).toContain('Referrer-Policy "strict-origin-when-cross-origin"');
+    expect(htaccess).toContain('Strict-Transport-Security "max-age=31536000; includeSubDomains"');
+  });
+});

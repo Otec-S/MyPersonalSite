@@ -1,3 +1,4 @@
+/* global document */
 // Post-build step: snapshot the fully client-rendered page into the built
 // index.html so crawlers/ATS parsers that don't execute JS see real content.
 // Real users still get the interactive app: main.tsx keeps using createRoot,

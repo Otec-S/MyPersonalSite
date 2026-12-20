@@ -6,7 +6,7 @@ const About: FC = () => {
   const { t } = useTranslation();
 
   return (
-    <section className={styles.about} id="about" aria-label="About me">
+    <section className={styles.about} id="about" aria-label={t("about.hiddentitle")}>
       <div className={styles.titleWrapper}>
         <h2 className={styles.title}>{t("about.hiddentitle")}</h2>
       </div>

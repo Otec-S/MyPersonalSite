@@ -29,7 +29,7 @@ const Navigation: FC<Props> = ({ isHome = true }) => {
     : buildPath(import.meta.env.BASE_URL, i18n.resolvedLanguage ?? "en", { page: "home" });
 
   return (
-    <nav className={styles.navigation} aria-label="In-page jump links">
+    <nav className={styles.navigation} aria-label={t("nav.ariaLabel")}>
       <ul className={styles.navigationList}>
         <NavigationItem link={`${prefix}#about`} text={t("nav.about")} isActive={about} />
         <NavigationItem

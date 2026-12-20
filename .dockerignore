@@ -1,0 +1,15 @@
+.git
+.github
+.claude
+node_modules
+dist
+dist2
+dist-ssr
+.env
+.env.*
+*.log
+*.local
+*.tsbuildinfo
+.vscode
+.idea
+.DS_Store

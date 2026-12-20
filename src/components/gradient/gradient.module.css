@@ -6,4 +6,9 @@
   height: 100%;
   pointer-events: none;
   z-index: 9999;
+  background: radial-gradient(
+    600px at var(--mouse-x, 0px) var(--mouse-y, 401px),
+    var(--color-gradient),
+    transparent 80%
+  );
 }

@@ -11,7 +11,7 @@ const Experience: FC = () => {
   const nbsp = "\u00A0";
 
   return (
-    <section id="experience" aria-label="Work experience">
+    <section id="experience" aria-label={t("experience.ariaLabel")}>
       <div className={styles.titleWrapper}>
         <h2 className={styles.title}>{t("experience.experience")}</h2>
       </div>

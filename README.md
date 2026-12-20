@@ -8,7 +8,7 @@
 
 - **Интернационализация** — переключение языка RU / EN в шапке; тексты загружаются из `public/locales/`
 - **Интерактивный градиент** — следует за курсором на экранах ≥ 1000px; на меньших — фиксированная позиция
-- **Якорная навигация** — отслеживает видимые секции через `IntersectionObserver`; плавная прокрутка по клику
+- **Якорная навигация** — отслеживает видимые секции при прокрутке; плавная прокрутка по клику
 - **Адаптивная вёрстка** — основной брейкпоинт 1000px: на узких экранах навигация скрывается, у секций появляются sticky-заголовки
 - **Блок «Опыт»** — при наведении активный раздел подсвечивается, остальные затемняются
 - **Публикации** — посты из LinkedIn: секция на главной и отдельная страница на каждый пост на русском и английском, переключатель языка остаётся на той же странице
@@ -22,7 +22,7 @@
 | Категория | Стек |
 |-----------|------|
 | UI | React 18, TypeScript |
-| Сборка | Vite 5, `@vitejs/plugin-react-swc` |
+| Сборка | Vite 8, `@vitejs/plugin-react-swc` |
 | Стили | CSS Modules, PostCSS + autoprefixer |
 | i18n | i18next, react-i18next, i18next-http-backend |
 | Иконки | vite-plugin-svgr (SVG как React-компоненты) |
@@ -93,7 +93,7 @@ public/locales/
 
 ## Сертификаты
 
-Изображения кладутся в `src/assets/certificates/` (`.png`, `.jpg`, `.jpeg`, `.webp`). Файлы подхватываются автоматически через `import.meta.glob` в `certificates.data.ts` — ручная регистрация не нужна. Заголовок карточки формируется из имени файла: `claude-101.webp` → «Claude 101».
+Файлы кладутся в `src/assets/certificates/` (`.png`, `.jpg`, `.jpeg`, `.webp`, `.pdf`). Файлы подхватываются автоматически через `import.meta.glob` в `certificates.data.ts` — ручная регистрация не нужна. Заголовок карточки формируется из имени файла: `claude-101.webp` → «Claude 101».
 
 ## Публикации
 
@@ -131,7 +131,7 @@ npm run new-post -- --url "<ссылка на пост>" --slug "short title" --
 
 Оба workflow запускаются при push в ветку `main` и вручную через `workflow_dispatch`. На каждый pull request в `main` workflow `.github/workflows/ci.yml` запускает lint, тесты, сборку `dist2/` и `npm run test:build`.
 
-Для GitHub Pages `base` в `vite.config.ts` задан как `/MyPersonalSite/`. Для reg.ru используется переменная окружения `VITE_BUILD_TARGET=root`, которая переключает `base` на `/` и выходную папку на `dist2/`.
+Для GitHub Pages `base` в `vite.config.ts` задан как `/MyPersonalSite/`. Для reg.ru используется `--mode root` (или `VITE_BUILD_TARGET=root`), который переключает `base` на `/`, выходную папку на `dist2/` и генерирует `.htaccess` с CSP и защитными HTTP-заголовками.
 
 ## Контекст для AI
 
