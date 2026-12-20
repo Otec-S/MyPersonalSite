@@ -4,6 +4,7 @@ import { Certificate } from "./certificates.data";
 import styles from "./certificate-modal.module.css";
 
 const ANIMATION_DURATION_MS = 300;
+const FOCUSABLE_SELECTOR = 'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])';
 
 interface CertificateModalProps {
   certificate: Certificate;
@@ -15,6 +16,8 @@ const CertificateModal: FC<CertificateModalProps> = ({ certificate, onClose }) =
   const [isClosing, setIsClosing] = useState(false);
   const isClosingRef = useRef(false);
   const closeTimeoutRef = useRef<ReturnType<typeof setTimeout>>();
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   const handleClose = useCallback(() => {
     if (isClosingRef.current) {
@@ -37,9 +40,32 @@ const CertificateModal: FC<CertificateModalProps> = ({ certificate, onClose }) =
   }, []);
 
   useEffect(() => {
+    const previousFocus = document.activeElement as HTMLElement | null;
+    closeButtonRef.current?.focus();
+
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         handleClose();
+        return;
+      }
+
+      if (event.key === "Tab" && dialogRef.current) {
+        const focusable = Array.from(
+          dialogRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)
+        );
+        if (focusable.length === 0) {
+          event.preventDefault();
+          return;
+        }
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     };
 
@@ -49,6 +75,9 @@ const CertificateModal: FC<CertificateModalProps> = ({ certificate, onClose }) =
     return () => {
       document.body.style.overflow = "";
       document.removeEventListener("keydown", handleKeyDown);
+      if (previousFocus && document.contains(previousFocus)) {
+        previousFocus.focus();
+      }
     };
   }, [handleClose]);
 
@@ -60,6 +89,7 @@ const CertificateModal: FC<CertificateModalProps> = ({ certificate, onClose }) =
 
   return (
     <div
+      ref={dialogRef}
       className={`${styles.overlay} ${isClosing ? styles.closing : ""}`}
       role="dialog"
       aria-modal="true"
@@ -67,6 +97,7 @@ const CertificateModal: FC<CertificateModalProps> = ({ certificate, onClose }) =
       onClick={handleBackdropClick}
     >
       <button
+        ref={closeButtonRef}
         type="button"
         className={styles.closeButton}
         onClick={handleClose}

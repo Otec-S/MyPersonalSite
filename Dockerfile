@@ -1,23 +1,43 @@
-# Используем официальное окружение Node.js в качестве базового образа
-FROM node:18
+FROM node:22-bookworm-slim AS builder
 
-# Устанавливаем рабочую директорию в контейнере
+# System libraries needed by Puppeteer's bundled Chromium during prerender.
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates \
+    fonts-liberation \
+    libasound2 \
+    libatk-bridge2.0-0 \
+    libatk1.0-0 \
+    libcairo2 \
+    libcups2 \
+    libdbus-1-3 \
+    libdrm2 \
+    libgbm1 \
+    libglib2.0-0 \
+    libnspr4 \
+    libnss3 \
+    libpango-1.0-0 \
+    libx11-6 \
+    libx11-xcb1 \
+    libxcb1 \
+    libxcomposite1 \
+    libxdamage1 \
+    libxext6 \
+    libxfixes3 \
+    libxkbcommon0 \
+    libxrandr2 \
+    && rm -rf /var/lib/apt/lists/*
+
 WORKDIR /app
 
-# Копируем package.json и package-lock.json в рабочую директорию
-COPY package*.json ./
+COPY package.json package-lock.json ./
+RUN npm ci
 
-# Устанавливаем зависимости
-RUN npm install
-
-# Копируем остальные файлы вашего приложения
 COPY . .
+RUN CI=true npm run build:dist2
 
-# Собираем приложение
-RUN npm run build
+FROM nginxinc/nginx-unprivileged:1.27-alpine
 
-# Открываем порт, на котором будет работать приложение
-EXPOSE 3000
+COPY --from=builder /app/dist2 /usr/share/nginx/html
 
-# Определяем команду для запуска приложения
-CMD ["npm", "run", "preview", "--", "--host", "0.0.0.0", "--port", "3000"]
+EXPOSE 8080
+CMD ["nginx", "-g", "daemon off;"]

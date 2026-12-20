@@ -31,4 +31,15 @@ describe("buildSitemap", () => {
     expect(xml).toContain('xmlns:xhtml="http://www.w3.org/1999/xhtml"');
     expect(xml.trim().endsWith("</urlset>")).toBe(true);
   });
+
+  it("escapes XML special characters in URLs and dates", () => {
+    const escaped = buildSitemap("https://example.com/?a=1&b=2/", [
+      { slug: `post"<'test>`, date: "2026-12-15&1" },
+    ]);
+    expect(escaped).toContain("<loc>https://example.com/?a=1&amp;b=2/en/</loc>");
+    expect(escaped).toContain(
+      `href="https://example.com/?a=1&amp;b=2/en/posts/post&quot;&lt;&apos;test&gt;/"`
+    );
+    expect(escaped).toContain("<lastmod>2026-12-15&amp;1</lastmod>");
+  });
 });

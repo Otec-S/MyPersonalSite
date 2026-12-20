@@ -3,6 +3,7 @@ import { act, render } from "@testing-library/react";
 import { I18nextProvider } from "react-i18next";
 import i18n from "../../../test/i18n";
 import PostPage from "@components/post-page/post-page";
+import usePageMeta from "./usePageMeta";
 
 const SITE = import.meta.env.VITE_SITE_URL;
 const SLUG = "2026-12-01-telegram-bot-security";
@@ -84,5 +85,30 @@ describe("post page meta tags", () => {
     });
     expect(head('link[rel="canonical"]')).toHaveAttribute("href", `${SITE}ru/posts/${SLUG}/`);
     expect(head('meta[property="og:locale"]')).toHaveAttribute("content", "ru_RU");
+  });
+
+  it("escapes < in JSON-LD so prerendered HTML cannot break out of the script tag", () => {
+    const Probe = () => {
+      usePageMeta({
+        title: "Security notes",
+        description: "Escaping </script> in JSON-LD",
+        url: `${SITE}en/posts/test/`,
+        locale: "en_US",
+        type: "article",
+        jsonLd: {
+          "@type": "BlogPosting",
+          headline: "Why </script><script> matters",
+        },
+      });
+      return null;
+    };
+
+    render(<Probe />);
+    const raw = head('script[type="application/ld+json"][data-page="post"]')!.textContent!;
+    expect(raw).not.toContain("<");
+    expect(JSON.parse(raw)).toEqual({
+      "@type": "BlogPosting",
+      headline: "Why </script><script> matters",
+    });
   });
 });

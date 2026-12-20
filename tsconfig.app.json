@@ -23,10 +23,8 @@
 
     /* Alias */
     "paths": {
-      "@pages/*": ["./src/pages/*"],
       "@assets/*": ["./src/assets/*"],
-      "@components/*": ["./src/components/*"],
-      "@shared/*": ["./src/shared/*"]
+      "@components/*": ["./src/components/*"]
     }
   },
   "include": ["src"]

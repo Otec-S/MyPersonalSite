@@ -42,6 +42,7 @@ describe.each(posts)("post $slug", ({ slug }) => {
     expect(attr(html, /<meta property="og:type" content="([^"]+)"/)).toBe("article");
     expect(html).toContain('"@type":"BlogPosting"');
     expect(html).toContain(`<html lang="${lang}"`);
+    expect(html.match(/<!doctype html>/gi)).toHaveLength(1);
   });
 });
 
@@ -51,6 +52,8 @@ describe("home pages", () => {
     expect(html).toContain('id="posts"');
     expect(html).toContain(escapeHtml(titleOf(posts[0].slug, lang)));
     expect(attr(html, /<link rel="canonical" href="([^"]+)"/)).toBe(`${siteUrl}${lang}/`);
+    expect(html).toContain("&gt;</span>5</div>");
+    expect(html).not.toContain("&gt;</span>0</div>");
   });
 });
 
@@ -75,5 +78,18 @@ describe("sitemap.xml", () => {
   it("has no unresolved placeholders", () => {
     expect(xml).not.toContain("__SITE_URL__");
     expect(read("robots.txt")).toContain(`Sitemap: ${siteUrl}sitemap.xml`);
+  });
+});
+
+describe("security headers (.htaccess)", () => {
+  it("is emitted for the root build with CSP hash and standard security headers", () => {
+    const htaccess = read(".htaccess");
+    expect(htaccess).toContain("ErrorDocument 404 /404.html");
+    expect(htaccess).toMatch(/script-src 'self' 'sha256-[A-Za-z0-9+/=]+' https:\/\/cloud\.umami\.is;/);
+    expect(htaccess).not.toMatch(/script-src[^;]*'unsafe-inline'/);
+    expect(htaccess).toContain('X-Content-Type-Options "nosniff"');
+    expect(htaccess).toContain('X-Frame-Options "DENY"');
+    expect(htaccess).toContain('Referrer-Policy "strict-origin-when-cross-origin"');
+    expect(htaccess).toContain('Strict-Transport-Security "max-age=31536000; includeSubDomains"');
   });
 });

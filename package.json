@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build && node scripts/prerender.mjs --outDir dist --base /MyPersonalSite/ --siteUrl https://otec-s.github.io/MyPersonalSite/",
-    "build:dist2": "tsc -b && VITE_BUILD_TARGET=root VITE_SITE_URL=https://sergeygrigorash.com vite build && node scripts/prerender.mjs --outDir dist2 --base / --siteUrl https://sergeygrigorash.com/",
+    "build:dist2": "tsc -b && vite build --mode root && node scripts/prerender.mjs --outDir dist2 --base / --siteUrl https://sergeygrigorash.com/",
     "lint": "eslint .",
     "preview": "vite preview",
     "preview:dist2": "vite preview --outDir dist2",
@@ -17,12 +17,12 @@
   },
   "dependencies": {
     "@fontsource/jetbrains-mono": "^5.3.0",
-    "i18next": "^24.1.0",
+    "i18next": "^27.2.15",
     "i18next-browser-languagedetector": "^8.0.2",
     "i18next-http-backend": "^4.1.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-i18next": "^15.2.0",
+    "react-i18next": "^18.0.4",
     "react-icons": "^5.7.0",
     "vite-plugin-svgr": "^5.2.0"
   },

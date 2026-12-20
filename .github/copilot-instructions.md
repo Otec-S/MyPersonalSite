@@ -21,8 +21,6 @@ Personal portfolio website built with React, TypeScript, and Vite. Features resp
 ```typescript
 "@components" → "src/components"
 "@assets" → "src/assets"
-"@shared" → "src/components/shared"
-"@pages" → "src/pages" (unused currently)
 ```
 
 ### Internationalization (i18next)
@@ -32,14 +30,13 @@ Personal portfolio website built with React, TypeScript, and Vite. Features resp
 - **Language switcher**: Implemented in Header component with `i18n.changeLanguage(lng)`
 
 ### Custom Hooks Pattern
-- **useSectionVisibility** (`src/components/shared/hooks/`): IntersectionObserver-based hook
-  - Returns object with boolean flags: `{ about: boolean, experience: boolean }`
-  - Uses `rootMargin: "-50% 0px -50% 0px"` to trigger at viewport center
+- **useSectionVisibility** (`src/components/shared/hooks/`): scroll/resize hook using `getBoundingClientRect()` against the upper quarter of the viewport
+  - Returns object with boolean flags for `about`, `experience`, `private-projects`, `posts`, and `certificates`
   - Powers navigation active state tracking
 
 ### Utility Components
 - **SmoothScroll**: Side-effect component (returns `null`) that adds smooth scroll behavior to anchor links
-  - Uses `TOP_OFFSET` constant from `@shared/constants` for scroll positioning
+  - Uses `TOP_OFFSET` constant from `@components/shared/constants` for scroll positioning
 - **Gradient**: Renders fixed overlay div with dynamic radial gradient following cursor
 
 ## Development Workflow

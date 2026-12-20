@@ -1,36 +1,60 @@
 import { FC, useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import styles from "./theme-toggle.module.css";
 
 export type Theme = "dark" | "light";
+
+const STORAGE_KEY = "theme";
+
+const resolveInitialTheme = (): Theme => {
+  try {
+    if (localStorage.getItem(STORAGE_KEY) === "light") {
+      return "light";
+    }
+  } catch {
+    // Ignore restricted localStorage access.
+  }
+
+  return "dark";
+};
 
 const applyTheme = (theme: Theme) => {
   document.documentElement.setAttribute("data-theme", theme);
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) {
-    meta.setAttribute("content", theme === "light" ? "#f8fafc" : "#0f172a");
+    meta.setAttribute("content", theme === "light" ? "#ffffff" : "#0f172a");
   }
 };
 
 const ThemeToggle: FC = () => {
-  const [theme, setTheme] = useState<Theme>("dark");
+  const { t } = useTranslation();
+  const [theme, setTheme] = useState<Theme>(resolveInitialTheme);
 
   useEffect(() => {
     applyTheme(theme);
   }, [theme]);
 
   const toggle = () => {
-    setTheme((current) => (current === "dark" ? "light" : "dark"));
+    setTheme((current) => {
+      const next: Theme = current === "dark" ? "light" : "dark";
+      try {
+        localStorage.setItem(STORAGE_KEY, next);
+      } catch {
+        // Ignore restricted localStorage access.
+      }
+      return next;
+    });
   };
 
-  const nextTheme = theme === "dark" ? "light" : "dark";
+  const label = theme === "dark" ? t("theme.switchToLight") : t("theme.switchToDark");
 
   return (
     <button
       type="button"
       className={styles.button}
       onClick={toggle}
-      aria-label={`Switch to ${nextTheme} theme`}
-      title={`Switch to ${nextTheme} theme`}
+      aria-label={label}
+      title={label}
     >
       {theme === "dark" ? (
         <svg
