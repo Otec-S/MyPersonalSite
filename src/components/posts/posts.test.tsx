@@ -39,7 +39,7 @@ describe("Posts section", () => {
 
   it("shows the date and a short excerpt", () => {
     renderPosts();
-    const [first] = posts;
+    const first = posts.find((post) => post.slug === "2026-12-15-agentic-factory")!;
     const card = screen.getByRole("link", { name: first.versions.en.title }).closest("article")!;
     expect(within(card).getByText("December 15, 2026")).toBeInTheDocument();
     // The title is the post's first sentence, so the excerpt starts after it.
@@ -49,7 +49,7 @@ describe("Posts section", () => {
 
   it("labels each card as a LinkedIn post, like pet project cards", () => {
     renderPosts();
-    const [first] = posts;
+    const first = posts.find((post) => post.slug === "2026-12-15-agentic-factory")!;
     const card = screen.getByRole("link", { name: first.versions.en.title }).closest("article")!;
     const label = within(card).getByText("LinkedIn post");
     expect(label.closest("header")).toContainElement(within(card).getByText("December 15, 2026"));
