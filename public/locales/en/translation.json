@@ -4,6 +4,10 @@
     "slogan": "I build product web apps and bring AI tools into the development process.",
     "location": "📍 Samarkand, Uzbekistan (UTC+5) · remote / relocation · English B2+"
   },
+  "sections": {
+    "expand": "Expand section: {{title}}",
+    "collapse": "Collapse section: {{title}}"
+  },
   "nav": {
     "ariaLabel": "In-page jump links",
     "about": "About",

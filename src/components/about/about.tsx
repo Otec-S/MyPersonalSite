@@ -1,15 +1,18 @@
 import { FC } from "react";
 import styles from "./about.module.css";
 import { useTranslation } from "react-i18next";
+import CollapsibleSection from "@components/collapsible-section/collapsible-section";
 
 const About: FC = () => {
   const { t } = useTranslation();
 
   return (
-    <section className={styles.about} id="about" aria-label={t("about.hiddentitle")}>
-      <div className={styles.titleWrapper}>
-        <h2 className={styles.title}>{t("about.hiddentitle")}</h2>
-      </div>
+    <CollapsibleSection
+      id="about"
+      className={styles.about}
+      title={t("about.hiddentitle")}
+      ariaLabel={t("about.hiddentitle")}
+    >
       <p className={styles.text}>{t("about.intro")}</p>
       <p className={styles.text}>{t("about.epam")}</p>
       <p className={styles.text}>
@@ -27,7 +30,7 @@ const About: FC = () => {
       </p>
       <p className={styles.text}>{t("about.hobbies")}</p>
       <p className={styles.text}>{t("about.happy")}</p>
-    </section>
+    </CollapsibleSection>
   );
 };
 
