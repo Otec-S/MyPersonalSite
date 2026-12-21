@@ -1,5 +1,6 @@
 import { FC } from "react";
 import { useTranslation } from "react-i18next";
+import CollapsibleSection from "@components/collapsible-section/collapsible-section";
 import { projects } from "./projects.data";
 import ProjectCard from "./project-card";
 import styles from "./private-projects.module.css";
@@ -12,14 +13,12 @@ const PrivateProjects: FC = () => {
   }
 
   return (
-    <section
-      className={styles.privateProjects}
+    <CollapsibleSection
       id="private-projects"
-      aria-label={t("privateProjects.title")}
+      className={styles.privateProjects}
+      title={t("privateProjects.title")}
+      ariaLabel={t("privateProjects.title")}
     >
-      <div className={styles.titleWrapper}>
-        <h2 className={styles.title}>{t("privateProjects.title")}</h2>
-      </div>
       <ul className={styles.list}>
         {projects.map((project) => (
           <li key={project.id} className={styles.listItem}>
@@ -27,7 +26,7 @@ const PrivateProjects: FC = () => {
           </li>
         ))}
       </ul>
-    </section>
+    </CollapsibleSection>
   );
 };
 

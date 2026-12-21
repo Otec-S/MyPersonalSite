@@ -1,5 +1,6 @@
 import { FC } from "react";
 import { useTranslation } from "react-i18next";
+import CollapsibleSection from "@components/collapsible-section/collapsible-section";
 import { posts } from "./posts.data";
 import PostCard from "./post-card";
 import styles from "./posts.module.css";
@@ -12,10 +13,12 @@ const Posts: FC = () => {
   }
 
   return (
-    <section className={styles.posts} id="posts" aria-label={t("nav.posts")}>
-      <div className={styles.titleWrapper}>
-        <h2 className={styles.title}>{t("posts.title")}</h2>
-      </div>
+    <CollapsibleSection
+      id="posts"
+      className={styles.posts}
+      title={t("posts.title")}
+      ariaLabel={t("nav.posts")}
+    >
       <ul className={styles.list}>
         {posts.map((post) => (
           <li key={post.slug} className={styles.listItem}>
@@ -23,7 +26,7 @@ const Posts: FC = () => {
           </li>
         ))}
       </ul>
-    </section>
+    </CollapsibleSection>
   );
 };
 

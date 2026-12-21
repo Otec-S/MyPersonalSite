@@ -1,5 +1,6 @@
 import { FC, useState } from "react";
 import { useTranslation } from "react-i18next";
+import CollapsibleSection from "@components/collapsible-section/collapsible-section";
 import { certificates } from "./certificates.data";
 import CertificateCarousel from "./certificate-carousel";
 import CertificateModal from "./certificate-modal";
@@ -16,14 +17,12 @@ const Certificates: FC = () => {
   }
 
   return (
-    <section
-      className={styles.certificates}
+    <CollapsibleSection
       id="certificates"
-      aria-label={t("certificates.title")}
+      className={styles.certificates}
+      title={t("certificates.title")}
+      ariaLabel={t("certificates.title")}
     >
-      <div className={styles.titleWrapper}>
-        <h2 className={styles.title}>{t("certificates.title")}</h2>
-      </div>
       <CertificateCarousel
         certificates={certificates}
         onSelect={setSelectedCertificate}
@@ -34,7 +33,7 @@ const Certificates: FC = () => {
           onClose={() => setSelectedCertificate(null)}
         />
       )}
-    </section>
+    </CollapsibleSection>
   );
 };
 

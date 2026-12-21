@@ -1,0 +1,85 @@
+.titleWrapper {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  margin-left: -1.5rem;
+  margin-right: -1.5rem;
+  width: 100vw;
+  background-color: var(--color-background-rgba);
+  padding: 1.25rem 1.5rem;
+  backdrop-filter: blur(10px);
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+
+  @media (max-width: 1000px) {
+    display: flex;
+  }
+}
+
+.title {
+  color: var(--color-font-primary);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.25rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.titleWrapper[data-expanded="true"] {
+  padding-bottom: calc(1.25rem + var(--section-title-gap, 2rem));
+}
+
+/* Collapsed sections are just stacked title bars, so drop the spacing meant for full sections. */
+.section[data-expanded="false"] {
+  @media (max-width: 1000px) {
+    margin-bottom: 0;
+    padding-top: 0;
+  }
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--color-font-primary);
+  cursor: pointer;
+}
+
+.toggle:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 2px;
+}
+
+.chevron {
+  display: inline-flex;
+  width: 1.5rem;
+  height: 1.5rem;
+  transition: transform 0.3s ease;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.toggle[aria-expanded="true"] .chevron {
+  transform: rotate(180deg);
+}
+
+.body[data-expanded="false"] {
+  @media (max-width: 1000px) {
+    display: none;
+  }
+}
+
+.chevron svg {
+  width: 100%;
+  height: 100%;
+}

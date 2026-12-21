@@ -4,6 +4,7 @@ import styles from "./experience.module.css";
 import { ArrowLink } from "@assets/icons";
 import { RESUME_LINKS } from "@components/shared/links";
 import { useTranslation } from "react-i18next";
+import CollapsibleSection from "@components/collapsible-section/collapsible-section";
 
 const Experience: FC = () => {
   const { t, i18n } = useTranslation();
@@ -11,10 +12,11 @@ const Experience: FC = () => {
   const nbsp = "\u00A0";
 
   return (
-    <section id="experience" aria-label={t("experience.ariaLabel")}>
-      <div className={styles.titleWrapper}>
-        <h2 className={styles.title}>{t("experience.experience")}</h2>
-      </div>
+    <CollapsibleSection
+      id="experience"
+      title={t("experience.experience")}
+      ariaLabel={t("experience.ariaLabel")}
+    >
       <ul className={styles.list}>
         <li className={styles.listItem}>
           <Card
@@ -235,7 +237,7 @@ const Experience: FC = () => {
           </span>
         </h3>
       </a>
-    </section>
+    </CollapsibleSection>
   );
 };
 
